@@ -1,0 +1,20 @@
+# Local study progress & generated static output
+progress.json
+NCRE三级Linux-56天备考资料/progress.json
+dist/
+
+# Exclude official PDF files from public redistribution (keep locally)
+NCRE三级Linux-56天备考资料/_公共资料/*.pdf
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

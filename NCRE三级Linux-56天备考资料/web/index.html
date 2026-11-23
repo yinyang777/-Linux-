@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NCRE 三级 Linux 56 天本地备考程序：学习、答题、自动批改、操作提示和错题复习。">
+  <title>NCRE Linux · 56 天备考</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="topbar">
+    <button class="brand" data-route="dashboard" aria-label="返回学习首页">
+      <span class="brand-mark">71</span>
+      <span><strong>NCRE Linux</strong><small>56 天备考工作台</small></span>
+    </button>
+    <div class="topbar-actions">
+      <span class="local-badge">本地运行 · 自动同步 progress.json</span>
+      <button class="button button-secondary button-small" id="open-terminal-btn">⚡ 快捷终端</button>
+      <button class="button button-ghost button-small" id="theme-toggle-btn" title="切换深色/浅色主题">🌙 深色</button>
+      <button class="button button-ghost button-small" id="guide-button">操作指南</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="sidebar" aria-label="主要导航">
+      <button data-route="dashboard" class="nav-item">学习首页</button>
+      <button data-route="days" class="nav-item">56 天计划</button>
+      <button data-route="lab" class="nav-item">终端实操室 <span class="count-badge new-badge">互动</span></button>
+      <button data-route="flashcards" class="nav-item">考点闪卡</button>
+      <button data-route="tools" class="nav-item">权限与系统调用</button>
+      <button data-route="practice" class="nav-item">官方题库</button>
+      <button data-route="mock" class="nav-item">120 分钟模拟</button>
+      <button data-route="mistakes" class="nav-item">错题本 <span id="mistake-count" class="count-badge">0</span></button>
+      <button data-route="references" class="nav-item">速查与原文</button>
+      <div class="sidebar-note">
+        <strong>交互学习提示</strong>
+        <p>随时点右上角“快捷终端”动手验证命令；系统会自动保存进度到本地。</p>
+      </div>
+    </nav>
+    <main id="main-content" tabindex="-1">
+      <div class="loading-panel" aria-live="polite">
+        <span class="loader"></span>
+        <p>正在读取 56 天学习资料…</p>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="help-dialog" class="help-dialog">
+    <div class="dialog-header">
+      <div><span class="eyebrow" id="dialog-eyebrow">学习辅助</span><h2 id="dialog-title">提示</h2></div>
+      <button class="icon-button" id="dialog-close" aria-label="关闭弹窗">关闭</button>
+    </div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script src="/assets/daily-rules.js"></script>
+  <script src="/assets/linux-lab.js"></script>
+  <script src="/assets/interactive-tools.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
