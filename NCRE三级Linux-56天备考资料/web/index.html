@@ -3,44 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NCRE 三级 Linux 56 天本地备考程序：学习、答题、自动批改、操作提示和错题复习。">
-  <title>NCRE Linux · 56 天备考</title>
+  <meta name="description" content="Linux 综合实战学习与 NCRE 三级备考开源平台：零基础先学后答闭环、故障排查挑战、Shell工坊、C系统调用可视化、Linux工具箱与成长仪表盘。">
+  <title>Linux 实战平台 · 学习 / 排错 / 考证</title>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="topbar">
-    <button class="brand" data-route="dashboard" aria-label="返回学习首页">
-      <span class="brand-mark">71</span>
-      <span><strong>NCRE Linux</strong><small>56 天备考工作台</small></span>
+    <button class="brand" data-route="dashboard" aria-label="返回成长仪表盘">
+      <span class="brand-mark">🐧</span>
+      <span><strong>Linux 实战平台</strong><small>综合学习 · 排错 · NCRE 考证</small></span>
     </button>
+    <div class="topbar-channels" aria-label="快速频道">
+      <button class="channel-btn" data-route="dashboard">总览</button>
+      <button class="channel-btn" data-route="beginner">零基础闭环</button>
+      <button class="channel-btn" data-route="incidents">故障排错</button>
+      <button class="channel-btn" data-route="toolbox">工具箱</button>
+      <button class="channel-btn" data-route="days">NCRE 56天</button>
+    </div>
     <div class="topbar-actions">
-      <span class="local-badge">本地运行 · 自动同步 progress.json</span>
+      <button class="palette-trigger" id="open-palette-btn" title="全局搜索 (Ctrl+K)">🔍 搜索 <kbd>Ctrl+K</kbd></button>
       <button class="button button-secondary button-small" id="open-terminal-btn">⚡ 快捷终端</button>
       <button class="button button-ghost button-small" id="theme-toggle-btn" title="切换深色/浅色主题">🌙 深色</button>
-      <button class="button button-ghost button-small" id="guide-button">操作指南</button>
+      <button class="button button-ghost button-small" id="guide-button">指南</button>
     </div>
   </header>
   <div class="workspace">
     <nav class="sidebar" aria-label="主要导航">
-      <button data-route="dashboard" class="nav-item">学习首页</button>
-      <button data-route="days" class="nav-item">56 天计划</button>
-      <button data-route="lab" class="nav-item">终端实操室 <span class="count-badge new-badge">互动</span></button>
-      <button data-route="flashcards" class="nav-item">考点闪卡</button>
-      <button data-route="tools" class="nav-item">权限与系统调用</button>
-      <button data-route="practice" class="nav-item">官方题库</button>
-      <button data-route="mock" class="nav-item">120 分钟模拟</button>
-      <button data-route="mistakes" class="nav-item">错题本 <span id="mistake-count" class="count-badge">0</span></button>
-      <button data-route="references" class="nav-item">速查与原文</button>
+      <div class="nav-group-label">总览与成长</div>
+      <button data-route="dashboard" class="nav-item">🏠 成长仪表盘</button>
+      <button data-route="badges" class="nav-item">🏅 成就徽章墙</button>
+
+      <div class="nav-group-label">学习与考证</div>
+      <button data-route="beginner" class="nav-item">🌱 零基础先学后答 <span class="count-badge new-badge">闭环</span></button>
+      <button data-route="days" class="nav-item">📅 NCRE 56 天计划</button>
+      <button data-route="flashcards" class="nav-item">🃏 高频考点闪卡</button>
+      <button data-route="practice" class="nav-item">📝 官方题库 (52题)</button>
+      <button data-route="mock" class="nav-item">⏱️ 120 分钟模拟</button>
+      <button data-route="mistakes" class="nav-item">📌 错题本 <span id="mistake-count" class="count-badge">0</span></button>
+
+      <div class="nav-group-label">互动实战室</div>
+      <button data-route="lab" class="nav-item">💻 终端实操室</button>
+      <button data-route="incidents" class="nav-item">🚒 故障排查挑战</button>
+      <button data-route="shell" class="nav-item">📜 Shell 脚本工坊</button>
+      <button data-route="syscall-viz" class="nav-item">🧬 系统调用可视化</button>
+
+      <div class="nav-group-label">工具与速查</div>
+      <button data-route="toolbox" class="nav-item">🛠️ Linux 实用工具箱</button>
+      <button data-route="tools" class="nav-item">🔐 权限与代码补全</button>
+      <button data-route="references" class="nav-item">📖 命令与资料速查</button>
+
       <div class="sidebar-note">
-        <strong>交互学习提示</strong>
-        <p>随时点右上角“快捷终端”动手验证命令；系统会自动保存进度到本地。</p>
+        <span class="local-badge">本地运行 · 自动同步</span>
       </div>
     </nav>
     <main id="main-content" tabindex="-1">
       <div class="loading-panel" aria-live="polite">
         <span class="loader"></span>
-        <p>正在读取 56 天学习资料…</p>
+        <p>正在加载 Linux 综合实战学习平台…</p>
       </div>
     </main>
   </div>
@@ -54,7 +74,13 @@
   </dialog>
   <input type="file" id="import-file" accept="application/json,.json" hidden>
   <script src="/assets/daily-rules.js"></script>
+  <script src="/assets/growth.js"></script>
+  <script src="/assets/beginner-track.js"></script>
   <script src="/assets/linux-lab.js"></script>
+  <script src="/assets/incidents.js"></script>
+  <script src="/assets/shell-workshop.js"></script>
+  <script src="/assets/syscall-viz.js"></script>
+  <script src="/assets/toolbox.js"></script>
   <script src="/assets/interactive-tools.js"></script>
   <script src="/assets/app.js"></script>
 </body>

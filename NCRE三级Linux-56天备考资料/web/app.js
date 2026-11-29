@@ -173,6 +173,7 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => element.classList.remove("show"), 2600);
 }
+window.showToast = toast;
 
 function openDialog(title, content, eyebrow = "学习辅助") {
   dialogTitle.textContent = title;
@@ -215,7 +216,16 @@ async function renderRoute() {
   const route = location.hash.replace(/^#/, "") || "dashboard";
   setActiveNav(route);
   window.scrollTo(0, 0);
-  if (route === "dashboard") renderDashboard();
+  if (route === "dashboard") {
+    if (window.GrowthSystem) window.GrowthSystem.renderDashboard(main, days);
+    else renderDashboard();
+  }
+  else if (route === "badges") window.GrowthSystem?.renderBadgesPage(main);
+  else if (route === "beginner") window.BeginnerTrack?.renderPage(main);
+  else if (route === "incidents") window.IncidentsLab?.renderPage(main);
+  else if (route === "shell") window.ShellWorkshop?.renderPage(main);
+  else if (route === "syscall-viz") window.SyscallViz?.renderPage(main);
+  else if (route === "toolbox") window.LinuxToolbox?.renderPage(main);
   else if (route === "days") renderDays();
   else if (route === "lab") window.LinuxLab?.renderLabPage(main);
   else if (route === "flashcards") window.InteractiveTools?.renderFlashcardsPage(main);
@@ -747,6 +757,13 @@ document.addEventListener("change", event => {
 
 document.querySelector("#guide-button").addEventListener("click", showGuide);
 document.querySelector("#open-terminal-btn")?.addEventListener("click", () => window.LinuxLab?.openDrawer());
+document.querySelector("#open-palette-btn")?.addEventListener("click", () => window.GrowthSystem?.openCommandPalette(days));
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    window.GrowthSystem?.openCommandPalette(days);
+  }
+});
 const themeToggleBtn = document.querySelector("#theme-toggle-btn");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;

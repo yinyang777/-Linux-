@@ -27,7 +27,19 @@ def build() -> None:
     # Add .nojekyll so GitHub Pages serves everything cleanly
     (DIST_ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
-    for asset in ("styles.css", "daily-rules.js", "linux-lab.js", "interactive-tools.js", "app.js"):
+    for asset in (
+        "styles.css",
+        "daily-rules.js",
+        "growth.js",
+        "beginner-track.js",
+        "linux-lab.js",
+        "incidents.js",
+        "shell-workshop.js",
+        "syscall-viz.js",
+        "toolbox.js",
+        "interactive-tools.js",
+        "app.js",
+    ):
         shutil.copy2(WEB_ROOT / asset, DIST_ROOT / "assets" / asset)
 
     # 2. Bundle all 56 days, references, and question bank into data/bundle.json
