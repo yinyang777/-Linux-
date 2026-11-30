@@ -855,3 +855,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 13px;
 }
 .cheat-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* === v2.2 Multi-Blank Comprehensive Quiz & Rolling Mistake Review Styles === */
+.rolling-card { border-left: 4px solid var(--amber); }
+.rolling-badge { color: var(--amber) !important; }
+.quiz-body-code {
+  background: #101820;
+  color: #e6f0ea;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.multi-blank-list { display: flex; flex-direction: column; gap: 10px; }
+.multi-blank-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.multi-blank-row label { display: block; margin-bottom: 6px; font-size: 13.5px; }
+.multi-blank-row.blank-status-ok { border-color: var(--green); background: var(--green-soft); }
+.multi-blank-row.blank-status-bad { border-color: var(--red); background: var(--red-soft); }

@@ -278,20 +278,50 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
   const EXTRA_QUIZ_BY_TOPIC = {
     15: [{ id: "d15-1", type: "fill", prompt: "调整已经在运行中的进程优先级，应使用命令 ______（区分启动时使用的 nice）。", answers: ["renice"], explanation: "nice 用于启动时设置优先级，renice 用于修改已有进程优先级。" }],
     16: [{ id: "d16-1", type: "choice", prompt: "某分区 df -h 显示还有 40% 空间，但新建文件却报错 No space left on device，最可能的原因是？", options: { A: "内存耗尽", B: "inode 耗尽（可用 df -i 排查）", C: "CPU 过载", D: "网络中断" }, answer: "B", explanation: "海量小文件会耗尽分区的 inode，需用 df -i 排查。" }],
+    17: [{ id: "d17-1", type: "choice", prompt: "卸载一个已挂载文件系统时，如果提示 target is busy，最常见的原因是？", options: { A: "硬盘已损坏", B: "当前终端或某个进程正在占用该挂载点目录", C: "缺少 -a 参数", D: "权限不是 777" }, answer: "B", explanation: "当前工作目录位于挂载点内部时无法直接 umount，应先 cd 退出挂载点。" }],
+    18: [{ id: "d18-1", type: "choice", prompt: "Linux 中设备文件通常统一存放在哪个目录下？", options: { A: "/etc", B: "/dev", C: "/var", D: "/proc" }, answer: "B", explanation: "/dev（devices）目录存放块设备和字符设备文件。" }],
+    25: [{ id: "d25-1", type: "fill", prompt: "将本地文件 test.c 安全上传到 10.0.0.50 服务器 user1 用户的 /tmp 目录，使用的命令是 ______。", answers: ["scp test.c user1@10.0.0.50:/tmp", "scp test.c user1@10.0.0.50:/tmp/"], normalize: "compact", explanation: "scp 基于 SSH 加密传输文件，格式为 scp 本地文件 用户名@主机:远程路径。" }],
     26: [{ id: "d26-1", type: "choice", prompt: "在 Bash 脚本中给变量赋值的正确写法是？", options: { A: "count = 10", B: "count=10", C: "var count = 10", D: "set count = 10" }, answer: "B", explanation: "Shell 变量赋值等号两侧绝对不能有空格。" }],
     27: [{ id: "d27-1", type: "choice", prompt: "Shell 条件测试 [ $a -gt $b ] 中，-gt 表示什么比较？", options: { A: "小于", B: "大于", C: "等于", D: "不等于" }, answer: "B", explanation: "-gt = greater than（大于），-lt 小于，-eq 等于，-ne 不等于。" }],
+    29: [{ id: "d29-1", type: "choice", prompt: "在 Shell 脚本中，用于获取上一条命令退出状态码（0 表示成功）的特殊变量是？", options: { A: "$#", B: "$0", C: "$?", D: "$@" }, answer: "C", explanation: "$? 保存上一条命令的退出状态码，$# 表示参数个数。" }],
+    30: [{ id: "d30-1", type: "fill", prompt: "只检查 Shell 脚本 guess.sh 的语法错误而不实际执行，应运行命令 ______。", answers: ["bash -n guess.sh", "sh -n guess.sh"], explanation: "bash -n 检查语法，bash -x 逐行打印执行过程。" }],
     31: [{ id: "d31-1", type: "fill", prompt: "用 GCC 编译 C 程序并包含 GDB 调试符号信息，必须加上选项 ______。", answers: ["-g"], explanation: "gcc -g 会把源码行号与符号表写入可执行文件供 GDB 使用。" }],
     32: [{ id: "d32-1", type: "choice", prompt: "Makefile 中规则命令行之前必须使用什么字符缩进？", options: { A: "4 个空格", B: "2 个空格", C: "Tab 制表符", D: "任意缩进均可" }, answer: "C", explanation: "Make 语法严格要求命令行以 Tab 制表符开头。" }],
+    34: [{ id: "d34-1", type: "fill", prompt: "用 GCC 带调试信息编译 test.c 并输出可执行文件 mytest 的命令是 ______。", answers: ["gcc -g test.c -o mytest", "gcc -g -o mytest test.c"], explanation: "-g 生成调试符号，-o 指定输出可执行文件名。" }],
     36: [{ id: "d36-1", type: "choice", prompt: "系统调用 open() 失败时返回什么值，并把具体错误码写入哪里？", options: { A: "返回 0，写入 stdout", B: "返回 -1，写入 errno", C: "返回 NULL，写入 stderr", D: "返回 1，写入 fd" }, answer: "B", explanation: "open 失败返回 -1，并设置全局变量 errno（如 ENOENT）。" }],
+    37: [{ id: "d37-1", type: "choice", prompt: "系统调用 read() 返回 0 时代表什么？", options: { A: "发生严重错误", B: "到达文件末尾（EOF）", C: "文件描述符无效", D: "磁盘空间已满" }, answer: "B", explanation: "read 返回 >0 为实际读取字节数，0 为 EOF，-1 为出错。" }],
     38: [{ id: "d38-1", type: "choice", prompt: "fork() 成功创建子进程后，在子进程中的返回值是？", options: { A: "-1", B: "0", C: "父进程 PID", D: "子进程 PID" }, answer: "B", explanation: "fork 在父进程返回子进程 PID（>0），在子进程返回 0，失败返回 -1。" }],
     39: [{ id: "d39-1", type: "choice", prompt: "父进程调用 wait() 或 waitpid() 的主要作用是？", options: { A: "创建子进程", B: "等待并回收子进程退出状态，防止僵尸进程", C: "给子进程发送 SIGKILL", D: "打开管道" }, answer: "B", explanation: "wait/waitpid 回收已结束子进程的 PCB，避免成为僵尸进程。" }],
+    40: [{ id: "d40-1", type: "choice", prompt: "以下哪个信号不可被进程捕获或忽略，内核会直接强制终止进程？", options: { A: "SIGTERM", B: "SIGINT", C: "SIGKILL", D: "SIGHUP" }, answer: "C", explanation: "SIGKILL (9) 不可捕获不可忽略；SIGTERM (15) 可捕获用于优雅清理。" }],
     41: [{ id: "d41-1", type: "fill", prompt: "无名管道 pipe(int fd[2]) 中，用于读取数据的文件描述符是 fd[______]，用于写入的是 fd[1]。", answers: ["0"], explanation: "记忆口诀：0 读 1 写（与 stdin=0, stdout=1 一致）。" }]
   };
 
-  const REVIEW_DAYS = new Set([7, 14, 21, 35, 49, 55, 56]);
+  // Review day windows: [startDay, endDay] (strictly excludes any future day > dayNumber)
+  const REVIEW_WINDOWS = {
+    7: [1, 6],
+    14: [8, 13],
+    21: [15, 20],
+    35: [22, 34],
+    42: [36, 41],
+    49: [1, 56],
+    55: [1, 56],
+    56: [1, 56]
+  };
 
   function escapeHtml(value = "") {
     return String(value).replace(/[&<>'"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[c]);
+  }
+
+  function normalizeAnswer(val, mode) {
+    const s = String(val || "").trim();
+    if (mode === "compact") return s.replace(/\s+/g, "").toLowerCase();
+    return s.replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function matchSingleAnswer(raw, answers, mode) {
+    const norm = normalizeAnswer(raw, mode);
+    if (!norm) return false;
+    return (answers || []).some(ans => normalizeAnswer(ans, mode) === norm);
   }
 
   function getPack(dayNumber) {
@@ -304,49 +334,147 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     };
   }
 
+  function normalizeOfficialQuestion(q, customTag = null, extraMeta = {}) {
+    const baseTag = customTag || `官方第 ${q.number} 题${q.section === "comprehensive" ? " · 综合 20 分" : ""}`;
+    if (q.type === "choice") {
+      return {
+        id: `off-${q.id}`,
+        officialId: q.id,
+        number: q.number,
+        sourceDay: q.day,
+        tag: baseTag,
+        type: "choice",
+        prompt: q.prompt,
+        options: q.options,
+        answer: q.answer,
+        explanation: q.explanation,
+        ...extraMeta
+      };
+    }
+    if (q.type === "blanks" && q.blanks?.length === 1) {
+      return {
+        id: `off-${q.id}`,
+        officialId: q.id,
+        number: q.number,
+        sourceDay: q.day,
+        tag: baseTag,
+        type: "fill",
+        prompt: q.prompt,
+        answers: q.blanks[0].answers,
+        normalize: q.blanks[0].normalize,
+        explanation: q.explanation,
+        ...extraMeta
+      };
+    }
+    if (q.type === "blanks" && q.blanks?.length > 1) {
+      return {
+        id: `off-${q.id}`,
+        officialId: q.id,
+        number: q.number,
+        sourceDay: q.day,
+        tag: baseTag,
+        type: "blanks",
+        points: q.points,
+        prompt: q.prompt,
+        body: q.body || "",
+        blanks: q.blanks,
+        explanation: q.explanation,
+        ...extraMeta
+      };
+    }
+    return null;
+  }
+
+  function findExtraQuestionById(extraId) {
+    for (const [dStr, pack] of Object.entries(DAY_PACKS)) {
+      const hit = (pack.extraQuiz || []).find(q => q.id === extraId);
+      if (hit) return { ...hit, sourceDay: Number(dStr) };
+    }
+    for (const [dStr, list] of Object.entries(EXTRA_QUIZ_BY_TOPIC)) {
+      const hit = (list || []).find(q => q.id === extraId);
+      if (hit) return { ...hit, sourceDay: Number(dStr) };
+    }
+    return null;
+  }
+
   function getQuestionsForDay(dayNumber, officialQuestions = []) {
+    const windowRange = REVIEW_WINDOWS[dayNumber];
+
+    // Weekly / Final Review Day: Week's full official + extra questions + ALL unmastered historical mistakes (no cap!)
+    if (windowRange) {
+      const [startDay, endDay] = windowRange;
+      const items = [];
+      const seenIds = new Set();
+
+      // 1. All official questions learned in this week window (strictly q.day <= endDay)
+      for (const q of (officialQuestions || [])) {
+        if (q.day >= startDay && q.day <= endDay) {
+          const norm = normalizeOfficialQuestion(q);
+          if (norm && !seenIds.has(norm.id)) {
+            seenIds.add(norm.id);
+            items.push(norm);
+          }
+        }
+      }
+
+      // 2. All daily extra questions in this week window
+      for (let d = startDay; d <= Math.min(endDay, 56); d++) {
+        const extras = DAY_PACKS[d]?.extraQuiz || EXTRA_QUIZ_BY_TOPIC[d] || [];
+        for (const ex of extras) {
+          if (!seenIds.has(ex.id)) {
+            seenIds.add(ex.id);
+            items.push({ ...ex, sourceDay: d, tag: `Day ${String(d).padStart(2, "0")} 精编` });
+          }
+        }
+      }
+
+      // 3. Rolling review: pull all unmastered historical mistakes from earlier weeks (entry.day < startDay)
+      const mistakes = window.AppStore?.mistakes || {};
+      const rollingEntries = Object.values(mistakes)
+        .filter(entry => entry.day && entry.day < startDay)
+        .sort((a, b) => a.day - b.day);
+
+      for (const entry of rollingEntries) {
+        if (entry.questionId) {
+          const orig = (officialQuestions || []).find(q => q.id === entry.questionId);
+          if (orig) {
+            const norm = normalizeOfficialQuestion(
+              orig,
+              `🔁 历史错题滚动复习（Day ${String(orig.day).padStart(2, "0")} · 官方第 ${orig.number} 题）`,
+              { isRollingMistake: true, mistakeKey: entry.id }
+            );
+            if (norm && !seenIds.has(norm.id)) {
+              seenIds.add(norm.id);
+              items.push(norm);
+            }
+          }
+        } else {
+          const exId = entry.extraQuizId || (entry.id?.startsWith("dayquiz-") ? entry.id.split("-").slice(2).join("-") : null);
+          if (exId) {
+            const ex = findExtraQuestionById(exId);
+            if (ex && !seenIds.has(ex.id)) {
+              seenIds.add(ex.id);
+              items.push({
+                ...ex,
+                tag: `🔁 历史错题滚动复习（Day ${String(ex.sourceDay).padStart(2, "0")}）`,
+                isRollingMistake: true,
+                mistakeKey: entry.id
+              });
+            }
+          }
+        }
+      }
+      return items;
+    }
+
+    // Normal Knowledge Day: STRICTLY only official questions mapped to THIS day + THIS day's extra questions (never ahead!)
     const pack = getPack(dayNumber);
-    const officialForDay = (officialQuestions || []).filter(q => q.day === dayNumber && (q.type === "choice" || q.type === "blanks"));
-
-    const normalizeOfficial = q => {
-      if (q.type === "choice") {
-        return { id: `off-${q.id}`, officialId: q.id, number: q.number, tag: `官方第 ${q.number} 题`, type: "choice", prompt: q.prompt, options: q.options, answer: q.answer, explanation: q.explanation };
-      }
-      if (q.blanks?.length === 1) {
-        return { id: `off-${q.id}`, officialId: q.id, number: q.number, tag: `官方第 ${q.number} 题`, type: "fill", prompt: q.prompt, answers: q.blanks[0].answers, explanation: q.explanation };
-      }
-      return null;
-    };
-
-    if (REVIEW_DAYS.has(dayNumber)) {
-      const startDay = Math.max(1, dayNumber - 6);
-      const weekOfficial = (officialQuestions || [])
-        .filter(q => q.day >= startDay && q.day <= dayNumber && (q.type === "choice" || (q.type === "blanks" && q.blanks?.length === 1)))
-        .map(normalizeOfficial)
-        .filter(Boolean);
-      const weekExtra = [];
-      for (let d = startDay; d <= dayNumber; d++) {
-        const p = DAY_PACKS[d]?.extraQuiz || EXTRA_QUIZ_BY_TOPIC[d] || [];
-        weekExtra.push(...p.map(x => ({ ...x, tag: `Day ${String(d).padStart(2, "0")} 复盘` })));
-      }
-      return [...weekOfficial, ...weekExtra].slice(0, 10);
-    }
-
-    const combined = [
-      ...officialForDay.map(normalizeOfficial).filter(Boolean),
-      ...(pack.extraQuiz || []).map(x => ({ ...x, tag: "本日精编" }))
-    ];
-
-    // If a day still has fewer than 2 questions, borrow nearest week official questions for practice
-    if (combined.length < 2 && officialQuestions?.length) {
-      const nearby = officialQuestions
-        .filter(q => Math.abs(q.day - dayNumber) <= 3 && q.type === "choice" && !combined.some(c => c.officialId === q.id))
-        .slice(0, 3 - combined.length)
-        .map(normalizeOfficial)
-        .filter(Boolean);
-      combined.push(...nearby);
-    }
-    return combined;
+    const officialForDay = (officialQuestions || [])
+      .filter(q => q.day === dayNumber)
+      .map(q => normalizeOfficialQuestion(q))
+      .filter(Boolean);
+    const dailyExtras = (pack.extraQuiz || []).map(x => ({ ...x, sourceDay: dayNumber, tag: "本日精编" }));
+    return [...officialForDay, ...dailyExtras];
   }
 
   let quizDrafts = {};
@@ -396,8 +524,10 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
   function renderQuizTab(dayNumber, officialQuestions) {
     const list = getQuestionsForDay(dayNumber, officialQuestions);
     if (!list.length) {
-      return `<section class="card"><p class="muted">本日以实操与模拟为主，请切换到「实操作答」或「120 分钟模拟」。</p></section>`;
+      return `<section class="card"><p class="muted">本日以限时冲刺与实操为主，请前往「③ 实操作答」、左侧「📝 官方题库」或「⏱️ 120 分钟模拟」。</p></section>`;
     }
+    const isReview = Boolean(REVIEW_WINDOWS[dayNumber]);
+    const rollingCount = list.filter(q => q.isRollingMistake).length;
     const gradedCount = list.filter(q => quizGraded[q.id]).length;
     const rightCount = list.filter(q => quizGraded[q.id]?.ok).length;
 
@@ -405,40 +535,63 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
       <section class="card" style="margin-bottom:14px">
         <div class="section-title">
           <div>
-            <span class="eyebrow">${REVIEW_DAYS.has(dayNumber) ? "本周自动组卷复盘" : `DAY ${String(dayNumber).padStart(2, "0")} 配套题库`}</span>
+            <span class="eyebrow">${isReview ? `每周复盘组卷 · 覆盖 Day ${String(REVIEW_WINDOWS[dayNumber][0]).padStart(2, "0")}～${String(REVIEW_WINDOWS[dayNumber][1]).padStart(2, "0")}${rollingCount ? ` ＋ ${rollingCount} 道历史错题` : ""}` : `DAY ${String(dayNumber).padStart(2, "0")} 同步配套题库（严格学过再考）`}</span>
             <h2 style="margin:4px 0 0;font-size:18px">本日巩固测验（共 ${list.length} 题）</h2>
           </div>
           <span class="status-pill ${gradedCount === list.length && rightCount === list.length ? "done" : ""}">
-            ${gradedCount ? `已批改 ${gradedCount}/${list.length} · 答对 ${rightCount}` : "自动判分 · 错题进错题本"}
+            ${gradedCount ? `已批改 ${gradedCount}/${list.length} · 全对 ${rightCount}` : "自动判分 · 错题自动入库"}
           </span>
         </div>
+        ${isReview ? `<p class="small muted" style="margin:8px 0 0">本卷包含本阶段全部已学官方题与精编题，并自动抽取之前各周错题本中尚未掌握的错题（答对后自动消错）。</p>` : ""}
       </section>
 
       ${list.map((q, idx) => {
-        const val = quizDrafts[q.id] || "";
         const res = quizGraded[q.id];
+        const typeLabel = q.type === "choice" ? "单选题" : q.type === "blanks" ? `多空题（${q.blanks.length} 空${q.points ? ` · ${q.points} 分` : ""}）` : "填空题";
         return `
-          <section class="card exercise-card">
+          <section class="card exercise-card ${q.isRollingMistake ? "rolling-card" : ""}">
             <div class="section-title" style="margin-bottom:8px">
-              <span class="exercise-number">第 ${idx + 1} 题 · ${escapeHtml(q.tag || "配套题")}</span>
-              <span class="small muted">${q.type === "choice" ? "单选题" : "填空题"}</span>
+              <span class="exercise-number ${q.isRollingMistake ? "rolling-badge" : ""}">第 ${idx + 1} 题 · ${escapeHtml(q.tag || "配套题")}</span>
+              <span class="small muted">${typeLabel}</span>
             </div>
             <p style="margin:0 0 12px;font-weight:600">${escapeHtml(q.prompt)}</p>
+            ${q.body ? `<pre class="quiz-body-code"><code>${escapeHtml(q.body)}</code></pre>` : ""}
             ${q.type === "choice" ? `
               <div class="mini-opts">
-                ${Object.entries(q.options).map(([k, txt]) => `
+                ${Object.entries(q.options).map(([k, txt]) => {
+                  const val = quizDrafts[q.id] || "";
+                  return `
                   <label class="mini-opt ${val === k ? "selected" : ""} ${res && k === q.answer ? "correct" : ""} ${res && val === k && k !== q.answer ? "wrong" : ""}">
                     <input type="radio" name="dq-${q.id}" value="${k}" data-dq-choice="${q.id}" ${val === k ? "checked" : ""}>
                     <span><strong>${k}.</strong> ${escapeHtml(txt)}</span>
-                  </label>
-                `).join("")}
+                  </label>`;
+                }).join("")}
+              </div>
+            ` : q.type === "blanks" ? `
+              <div class="multi-blank-list">
+                ${q.blanks.map(b => {
+                  const draftObj = (typeof quizDrafts[q.id] === "object" && quizDrafts[q.id]) ? quizDrafts[q.id] : {};
+                  const bVal = draftObj[b.id] || "";
+                  const bRes = res?.blankResults?.[b.id];
+                  return `
+                    <div class="multi-blank-row ${bRes === true ? "blank-status-ok" : bRes === false ? "blank-status-bad" : ""}">
+                      <label for="dqb-${b.id}"><strong>${escapeHtml(b.label)}</strong>${b.hint ? ` <span class="small muted">（提示：${escapeHtml(b.hint)}）</span>` : ""}</label>
+                      <input type="text" id="dqb-${b.id}" class="answer-input" style="min-height:38px;padding:6px 10px" data-dq-multi="${q.id}" data-dq-bid="${b.id}" value="${escapeHtml(bVal)}" placeholder="请输入该空答案">
+                      ${bRes === false ? `<div class="small" style="color:var(--red);margin-top:4px">参考答案：<code>${escapeHtml(b.answers[0])}</code></div>` : bRes === true ? `<div class="small" style="color:var(--green-dark);margin-top:4px">✓ 正确</div>` : ""}
+                    </div>`;
+                }).join("")}
               </div>
             ` : `
-              <input type="text" class="answer-input" style="min-height:42px;padding:8px 12px" data-dq-fill="${q.id}" value="${escapeHtml(val)}" placeholder="请输入答案（区分大小写或命令拼写）">
+              <input type="text" class="answer-input" style="min-height:42px;padding:8px 12px" data-dq-fill="${q.id}" value="${escapeHtml(quizDrafts[q.id] || "")}" placeholder="请输入答案（区分大小写或命令拼写）">
             `}
             ${res ? `
-              <div class="result-box ${res.ok ? "correct" : "wrong"}" style="margin-top:12px">
-                <strong>${res.ok ? "✅ 回答正确！" : `❌ 回答有误（参考答案：${escapeHtml(q.type === "choice" ? q.answer : q.answers[0])}）`}</strong>
+              <div class="result-box ${res.ok ? "correct" : res.partial ? "partial" : "wrong"}" style="margin-top:12px">
+                <strong>${res.ok
+                  ? (q.isRollingMistake ? "✅ 历史错题已攻克（已自动从错题本移除）！" : "✅ 回答正确！")
+                  : q.type === "blanks"
+                    ? `⚠️ 已答对 ${res.met}/${q.blanks.length} 空，请核对上方标红处的参考答案`
+                    : `❌ 回答有误（参考答案：${escapeHtml(q.type === "choice" ? q.answer : q.answers[0])}）`
+                }</strong>
                 <p class="small" style="margin:4px 0 0">${escapeHtml(q.explanation)}</p>
               </div>
             ` : ""}
@@ -486,25 +639,84 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
         delete quizGraded[inp.dataset.dqFill];
       });
     });
+    container.querySelectorAll("[data-dq-multi]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const qid = inp.dataset.dqMulti;
+        const bid = inp.dataset.dqBid;
+        if (typeof quizDrafts[qid] !== "object" || !quizDrafts[qid]) quizDrafts[qid] = {};
+        quizDrafts[qid][bid] = inp.value;
+        delete quizGraded[qid];
+      });
+    });
     container.querySelector("[data-grade-day-quiz]")?.addEventListener("click", () => {
       const list = getQuestionsForDay(dayNumber, officialQuestions);
       let okCount = 0;
+      let conqueredRolling = 0;
       const store = window.AppStore;
+
       for (const q of list) {
-        const raw = (quizDrafts[q.id] || "").trim();
         let ok = false;
-        if (q.type === "choice") ok = raw.toUpperCase() === q.answer;
-        else ok = q.answers.some(a => raw.replace(/\s+/g, " ").toLowerCase() === a.replace(/\s+/g, " ").toLowerCase());
-        quizGraded[q.id] = { ok };
-        if (ok) okCount++;
-        else if (store && store.mistakes) {
-          const mid = `dayquiz-${dayNumber}-${q.id}`;
-          store.mistakes[mid] = { id: mid, kind: "daily", day: dayNumber, number: 0, title: `Day ${String(dayNumber).padStart(2, "0")} 配套题：${q.prompt.slice(0, 28)}…`, addedAt: Date.now(), reason: "待分类" };
+        let partial = false;
+        let met = 0;
+        let blankResults = null;
+
+        if (q.type === "choice") {
+          const raw = (quizDrafts[q.id] || "").trim();
+          ok = raw.toUpperCase() === q.answer;
+        } else if (q.type === "blanks") {
+          const draftObj = (typeof quizDrafts[q.id] === "object" && quizDrafts[q.id]) ? quizDrafts[q.id] : {};
+          blankResults = {};
+          for (const b of q.blanks) {
+            const bOk = matchSingleAnswer(draftObj[b.id] || "", b.answers, b.normalize);
+            blankResults[b.id] = bOk;
+            if (bOk) met++;
+          }
+          ok = met === q.blanks.length;
+          partial = met > 0 && !ok;
+        } else {
+          ok = matchSingleAnswer(quizDrafts[q.id] || "", q.answers, q.normalize);
+        }
+
+        quizGraded[q.id] = { ok, partial, met, blankResults };
+
+        const mistakeId = q.mistakeKey || (q.officialId ? `official-${q.officialId}` : `dayquiz-${q.sourceDay || dayNumber}-${q.id}`);
+        if (ok) {
+          okCount++;
+          if (store?.mistakes && store.mistakes[mistakeId]) {
+            delete store.mistakes[mistakeId];
+            if (q.isRollingMistake) conqueredRolling++;
+          }
+        } else if (store?.mistakes) {
+          if (q.officialId) {
+            store.mistakes[mistakeId] = {
+              id: mistakeId,
+              kind: "official",
+              questionId: q.officialId,
+              day: q.sourceDay || dayNumber,
+              number: q.number,
+              title: `官方第 ${q.number} 题 · ${q.prompt.slice(0, 26)}…`,
+              addedAt: Date.now(),
+              reason: store.mistakes[mistakeId]?.reason || "待分类"
+            };
+          } else {
+            store.mistakes[mistakeId] = {
+              id: mistakeId,
+              kind: "daily",
+              extraQuizId: q.id,
+              day: q.sourceDay || dayNumber,
+              number: 0,
+              title: `Day ${String(q.sourceDay || dayNumber).padStart(2, "0")} 精编题：${q.prompt.slice(0, 26)}…`,
+              addedAt: Date.now(),
+              reason: store.mistakes[mistakeId]?.reason || "待分类"
+            };
+          }
         }
       }
+
       window.GrowthSystem?.recordActivity(2);
       if (typeof window.saveAppStore === "function") window.saveAppStore();
-      window.showToast?.(`批改完成：答对 ${okCount} / ${list.length} 题！`);
+      const extraMsg = conqueredRolling ? `（攻克 ${conqueredRolling} 道历史错题！）` : "";
+      window.showToast?.(`批改完成：全对 ${okCount} / ${list.length} 题${extraMsg}`);
       rerender();
     });
   }
