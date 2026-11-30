@@ -307,12 +307,29 @@ function renderDay() {
   const completed = store.completedDays.includes(day.number);
   const previous = Math.max(1, day.number - 1);
   const next = Math.min(56, day.number + 1);
+  const lessonAddon = window.DailyCompanion?.renderLessonAddon?.(day.number) || "";
+  const asideCards = window.DailyCompanion?.renderAsideCards?.(day.number) || "";
+  const tabBody = day.tab === "lesson"
+    ? `<section class="card">${renderMarkdown(day.lesson)}${lessonAddon}</section><div class="button-row" style="margin-top:16px"><button class="button" data-day-tab="quiz">学完了，做「本日配套题库」→</button><button class="button button-secondary" data-day-tab="practice">直接去「实操作答」</button></div>`
+    : day.tab === "quiz"
+      ? (window.DailyCompanion?.renderQuizTab?.(day.number, questions) || '<section class="card">正在加载题库…</section>')
+      : day.tab === "answers"
+        ? `<section class="card"><div class="result-box partial"><strong>先尝试，再核对</strong>参考答案用于检查思路，命令和代码不要求逐字一致。</div>${renderMarkdown(day.answers)}</section>`
+        : renderDailyPractice(day, parsed);
+
   main.innerHTML = `
-    <div class="page-heading"><div><span class="eyebrow">DAY ${String(day.number).padStart(2, "0")} / 56</span><h1>${escapeHtml(day.title)}</h1><p>${completed ? "本日已标记完成，仍可随时重做。" : "建议先学习，再独立作答，最后核对答案。"}</p></div><div class="heading-actions"><button class="button button-outline" data-open-day="${previous}" ${day.number === 1 ? "disabled" : ""}>上一天</button><button class="button button-outline" data-open-day="${next}" ${day.number === 56 ? "disabled" : ""}>下一天</button></div></div>
+    <div class="page-heading"><div><span class="eyebrow">DAY ${String(day.number).padStart(2, "0")} / 56</span><h1>${escapeHtml(day.title)}</h1><p>${completed ? "本日已标记完成，仍可随时重做。" : "推荐流程：先读完整讲义 → 做配套题库 → 实操作答 → 核对参考答案。"}</p></div><div class="heading-actions"><button class="button button-outline" data-open-day="${previous}" ${day.number === 1 ? "disabled" : ""}>上一天</button><button class="button button-outline" data-open-day="${next}" ${day.number === 56 ? "disabled" : ""}>下一天</button></div></div>
     <div class="day-layout"><div class="day-content">
-      <div class="tab-list" role="tablist"><button class="tab-button ${day.tab === "lesson" ? "active" : ""}" data-day-tab="lesson">今日学习</button><button class="tab-button ${day.tab === "practice" ? "active" : ""}" data-day-tab="practice">独立作答</button><button class="tab-button ${day.tab === "answers" ? "active" : ""}" data-day-tab="answers">参考答案</button></div>
-      <div id="day-tab-content">${day.tab === "lesson" ? `<section class="card">${renderMarkdown(day.lesson)}</section><div class="button-row" style="margin-top:16px"><button class="button" data-day-tab="practice">学完了，开始作答</button></div>` : day.tab === "answers" ? `<section class="card"><div class="result-box partial"><strong>先尝试，再核对</strong>参考答案用于检查思路，命令和代码不要求逐字一致。</div>${renderMarkdown(day.answers)}</section>` : renderDailyPractice(day, parsed)}</div>
-    </div><aside class="day-aside"><div class="card"><span class="eyebrow">本日工具</span><h3>边学边动手实操</h3><p class="small muted">可以直接打开内置 Linux 终端执行本日命令，无需离开当前页面。</p><button class="button" onclick="window.LinuxLab?.openDrawer()" style="width:100%;margin-bottom:8px">⚡ 打开快捷 Linux 终端</button><button class="button button-secondary" data-guide style="width:100%">查看操作指南</button><hr><p class="small"><strong>完成状态</strong><br>${completed ? "已完成" : "未完成"}</p><button class="button ${completed ? "button-outline" : ""}" data-complete-day="${day.number}" style="width:100%">${completed ? "取消完成标记" : "标记本日完成"}</button></div></aside></div>`;
+      <div class="tab-list" role="tablist">
+        <button class="tab-button ${day.tab === "lesson" ? "active" : ""}" data-day-tab="lesson">① 今日完整讲义</button>
+        <button class="tab-button ${day.tab === "quiz" ? "active" : ""}" data-day-tab="quiz">② 本日配套题库</button>
+        <button class="tab-button ${day.tab === "practice" ? "active" : ""}" data-day-tab="practice">③ 实操作答</button>
+        <button class="tab-button ${day.tab === "answers" ? "active" : ""}" data-day-tab="answers">④ 参考答案</button>
+      </div>
+      <div id="day-tab-content">${tabBody}</div>
+    </div><aside class="day-aside"><div class="card"><span class="eyebrow">本日工具</span><h3>边学边动手实操</h3><p class="small muted">可以直接打开内置 Linux 终端执行本日命令，无需离开当前页面。</p><button class="button" onclick="window.LinuxLab?.openDrawer()" style="width:100%;margin-bottom:8px">⚡ 打开快捷 Linux 终端</button><button class="button button-secondary" data-guide style="width:100%">查看操作指南</button><hr><p class="small"><strong>完成状态</strong><br>${completed ? "已完成" : "未完成"}</p><button class="button ${completed ? "button-outline" : ""}" data-complete-day="${day.number}" style="width:100%">${completed ? "取消完成标记" : "标记本日完成"}</button></div>${asideCards}</aside></div>`;
+
+  window.DailyCompanion?.bindEvents?.(main, day.number, questions, renderDay);
 }
 
 function renderDailyPractice(day, parsed) {
