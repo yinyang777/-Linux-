@@ -351,6 +351,9 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
 
   let quizDrafts = {};
   let quizGraded = {};
+  let cheatHidden = (() => {
+    try { return localStorage.getItem("ncre-cheat-hidden") === "1"; } catch { return false; }
+  })();
 
   function renderLessonAddon(dayNumber) {
     return getPack(dayNumber).lessonAddon || "";
@@ -361,20 +364,31 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     if (!cards.length) return "";
     return `
       <div class="card aside-cheat-card" style="margin-top:14px">
-        <span class="eyebrow">本节核心命令速查</span>
-        <h3 style="margin:4px 0 10px;font-size:15px">做题卡壳随时看</h3>
-        <div class="cheat-list">
-          ${cards.map(c => `
-            <div class="cheat-item">
-              <code>${escapeHtml(c.cmd)}</code>
-              <p class="small muted" style="margin:4px 0 6px">${escapeHtml(c.desc)}</p>
-              <div class="cheat-actions">
-                <button class="button button-outline button-small" data-copy-cheat="${escapeHtml(c.ex)}">复制示例</button>
-                <button class="button button-secondary button-small" data-try-cheat="${escapeHtml(c.ex)}">⚡ 终端试跑</button>
-              </div>
-            </div>
-          `).join("")}
+        <div class="section-title" style="margin-bottom:${cheatHidden ? "6px" : "10px"}">
+          <div>
+            <span class="eyebrow">本节核心命令速查</span>
+            <h3 style="margin:4px 0 0;font-size:15px">做题卡壳随时看</h3>
+          </div>
+          <button type="button" class="button button-outline button-small" data-toggle-cheat>
+            ${cheatHidden ? "👁️ 显示速查" : "🙈 隐去提示"}
+          </button>
         </div>
+        ${cheatHidden ? `
+          <p class="small muted" style="margin:0">已开启闭卷模式，独立思考更有效；卡壳时点右上角「显示速查」随时查看。</p>
+        ` : `
+          <div class="cheat-list">
+            ${cards.map(c => `
+              <div class="cheat-item">
+                <code>${escapeHtml(c.cmd)}</code>
+                <p class="small muted" style="margin:4px 0 6px">${escapeHtml(c.desc)}</p>
+                <div class="cheat-actions">
+                  <button class="button button-outline button-small" data-copy-cheat="${escapeHtml(c.ex)}">复制示例</button>
+                  <button class="button button-secondary button-small" data-try-cheat="${escapeHtml(c.ex)}">⚡ 终端试跑</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `}
       </div>
     `;
   }
@@ -440,6 +454,11 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
   }
 
   function bindEvents(container, dayNumber, officialQuestions, rerender) {
+    container.querySelector("[data-toggle-cheat]")?.addEventListener("click", () => {
+      cheatHidden = !cheatHidden;
+      try { localStorage.setItem("ncre-cheat-hidden", cheatHidden ? "1" : "0"); } catch {}
+      rerender();
+    });
     container.querySelectorAll("[data-copy-cheat]").forEach(btn => {
       btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copyCheat).catch(() => {});
