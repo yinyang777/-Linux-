@@ -151,7 +151,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
   z-index: 30;
 }
 .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.mobile-menu-btn { display: none; }
+.workspace.sidebar-collapsed { grid-template-columns: 0 minmax(0, 1fr); }
+.workspace.sidebar-collapsed .sidebar { overflow: hidden; padding: 0; border-right: 0; opacity: 0; pointer-events: none; }
+.workspace.sidebar-collapsed ~ .terminal-drawer,
+body.sidebar-collapsed .terminal-drawer { left: 20px; }
 
 .brand {
   display: inline-flex; align-items: center; gap: 10px;

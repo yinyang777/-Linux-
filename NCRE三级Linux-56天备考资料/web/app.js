@@ -798,6 +798,7 @@ themeToggleBtn?.addEventListener("click", () => {
 });
 
 const mobileMenuBtn = document.querySelector("#mobile-menu-btn");
+const workspaceEl = document.querySelector(".workspace");
 const sidebarEl = document.querySelector("#main-sidebar");
 const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
 function setMobileMenu(open) {
@@ -805,10 +806,18 @@ function setMobileMenu(open) {
   sidebarBackdrop?.classList.toggle("open", open);
   mobileMenuBtn?.setAttribute("aria-expanded", String(open));
 }
-mobileMenuBtn?.addEventListener("click", () => setMobileMenu(!sidebarEl?.classList.contains("open")));
+mobileMenuBtn?.addEventListener("click", () => {
+  if (window.innerWidth <= 840) {
+    setMobileMenu(!sidebarEl?.classList.contains("open"));
+  } else {
+    const collapsed = workspaceEl?.classList.toggle("sidebar-collapsed");
+    document.body.classList.toggle("sidebar-collapsed", Boolean(collapsed));
+    mobileMenuBtn.setAttribute("aria-expanded", String(!collapsed));
+  }
+});
 sidebarBackdrop?.addEventListener("click", () => setMobileMenu(false));
 sidebarEl?.addEventListener("click", e => {
-  if (e.target.closest(".nav-item")) setMobileMenu(false);
+  if (e.target.closest(".nav-item") && window.innerWidth <= 840) setMobileMenu(false);
 });
 document.querySelector("#dialog-close").addEventListener("click", closeDialog);
 dialog.addEventListener("click", event => {

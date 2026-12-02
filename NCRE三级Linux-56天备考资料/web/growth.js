@@ -273,13 +273,14 @@
           <div class="palette-input-wrap">
             ${ic("search", 15)}
             <input type="text" id="palette-input" placeholder="搜索课程、Day 01～56、故障排查、crontab、chmod、fork…" autocomplete="off">
-            <kbd>ESC</kbd>
+            <button type="button" class="icon-btn" id="palette-close-btn" title="关闭 (ESC)" aria-label="关闭搜索">${ic("x", 15)}</button>
           </div>
           <div class="palette-list" id="palette-list"></div>
         </div>
       `;
       document.body.appendChild(overlay);
       overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("open"); });
+      overlay.querySelector("#palette-close-btn")?.addEventListener("click", () => overlay.classList.remove("open"));
     }
 
     const staticItems = [
