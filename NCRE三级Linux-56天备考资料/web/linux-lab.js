@@ -1348,9 +1348,9 @@ echo "You are right."`;
     if (node.type === "dir") {
       const keys = Object.keys(node.children).sort();
       const childrenHtml = keys.map(k => renderFileTreeHtml(node.children[k], k, depth + 1)).join("");
-      return `<div class="ft-dir" style="padding-left:${depth * 12}px"><span class="ft-icon">📁</span> <strong>${escapeHtml(name)}</strong></div>${childrenHtml}`;
+      return `<div class="ft-dir" style="padding-left:${depth * 12}px"><span class="ft-icon">${window.Icons?.svg("folder", 12) || ""}</span> <strong>${escapeHtml(name)}</strong></div>${childrenHtml}`;
     }
-    const icon = node.type === "symlink" ? "🔗" : "📄";
+    const icon = node.type === "symlink" ? (window.Icons?.svg("link", 12) || "") : (window.Icons?.svg("file", 12) || "");
     return `<div class="ft-file" style="padding-left:${depth * 12}px"><span class="ft-icon">${icon}</span> ${escapeHtml(name)} <span class="ft-perm">${node.perm}</span></div>`;
   }
 

@@ -189,7 +189,7 @@
         ${INCIDENTS.map(item => {
           const isDone = doneList.includes(item.id);
           return `<button class="lab-tab ${item.id === inc.id ? "active" : ""}" data-inc-select="${item.id}">
-            <small>${escapeHtml(item.level)} ${isDone ? "· ✅ 已修复" : ""}</small>
+            <small>${escapeHtml(item.level)} ${isDone ? "· 已修复" : ""}</small>
             <strong>${escapeHtml(item.title)}</strong>
           </button>`;
         }).join("")}
@@ -199,13 +199,13 @@
         <div class="lab-left">
           <section class="card">
             <div class="section-title">
-              <span class="eyebrow">${escapeHtml(inc.level)} 事故工单</span>
-              <span class="status-pill ${fixed ? "done" : ""}">${fixed ? "✅ 已修复" : "🔴 故障中"}</span>
+              <span class="small muted">${escapeHtml(inc.level)} 事故工单</span>
+              <span class="status-pill ${fixed ? "done" : ""}">${fixed ? "已修复" : "故障中"}</span>
             </div>
-            <h2 style="margin:6px 0 8px;font-size:18px">${escapeHtml(inc.title)}</h2>
+            <h2 style="margin:6px 0 8px;font-size:17px">${escapeHtml(inc.title)}</h2>
             <p class="small">${escapeHtml(inc.symptom)}</p>
             <details style="margin-top:12px">
-              <summary class="small" style="cursor:pointer;font-weight:700;color:var(--green-dark)">💡 排查思路提示（卡住时展开）</summary>
+              <summary class="small" style="cursor:pointer;font-weight:600;color:var(--accent-text)">排查思路提示（卡住时展开）</summary>
               <ol class="small muted" style="padding-left:18px;margin-top:8px">
                 ${inc.clues.map(c => `<li>${escapeHtml(c)}</li>`).join("")}
               </ol>

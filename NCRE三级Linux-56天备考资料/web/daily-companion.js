@@ -8,7 +8,7 @@
     1: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充（零基础直接看懂）</h3>
+          <h3>站内完整讲义补充</h3>
           <h4>1. NCRE 三级 Linux（代码 71）考试结构</h4>
           <ul>
             <li><strong>考试时长</strong>：120 分钟（上机考试，满分 100 分，60 分及格）。</li>
@@ -43,7 +43,7 @@ cat ~/ncre-linux/notes/day01.txt</code></pre>
     2: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>冯·诺依曼体系结构</strong>：传统单核 CPU 由<strong>运算器</strong>和<strong>控制器</strong>组成；计算机五大部件为运算器、控制器、存储器、输入设备、输出设备。</li>
             <li><strong>操作系统核心职能</strong>：统一管理计算机系统的<strong>资源</strong>（处理机、存储器、设备、文件）。</li>
@@ -62,7 +62,7 @@ cat ~/ncre-linux/notes/day01.txt</code></pre>
     3: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>绝对路径 vs 相对路径</strong>：以 <code>/</code> 开头是绝对路径（如 <code>/etc/hosts</code>），否则为相对路径（如 <code>./notes</code>、<code>../Day01</code>）。</li>
             <li><strong>目录切换速记</strong>：<code>cd ~</code> 或直接 <code>cd</code> 回当前用户主目录；<code>cd ..</code> 回上一级；<code>cd -</code> 在最近两个目录间来回切换。</li>
@@ -85,7 +85,7 @@ cd -   # 立刻切回刚才的目录</code></pre>
     4: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><code>cp a.txt b.txt</code>：复制产生一份新副本，原文件 <code>a.txt</code> 仍在；复制整个目录必须加 <code>-r</code>（<code>cp -r dir1 dir2</code>）。</li>
             <li><code>mv a.txt b.txt</code>：移动或重命名，操作后原名 <code>a.txt</code> 消失，且同分区内不重新拷贝数据块（inode 不变）。</li>
@@ -110,7 +110,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     5: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><code>cat</code>：一次性打印全文，也常配合 <code>&gt;</code> 复制内容（如官方第 11 题 <code>cat file &gt; text</code>）。</li>
             <li><code>head -n 10</code> / <code>tail -n 10</code>：查看前/后 10 行；<code>tail -f app.log</code> 实时追踪新增日志。</li>
@@ -131,7 +131,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     6: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>三个标准文件描述符</strong>：<code>0</code> = 标准输入 (stdin)、<code>1</code> = 标准输出 (stdout)、<code>2</code> = 标准错误 (stderr)。</li>
             <li><code>2&gt;&amp;1</code>：将标准错误(2)合并到标准输出(1)当前指向的位置。常见写法：<code>cmd &gt; all.log 2&gt;&amp;1</code>。</li>
@@ -151,7 +151,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     8: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><code>find 起始目录 条件</code>：按文件名（<code>-name "*.c"</code>）、类型（<code>-type f</code> 普通文件 / <code>-type d</code> 目录）、大小（<code>-size +10M</code>）递归查找文件。</li>
             <li><code>grep -rn "关键词" 目录</code>：递归搜索目录下所有文件的内容并显示文件名和行号。</li>
@@ -170,7 +170,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     9: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>inode（索引节点）</strong>：存放文件元信息（权限、属主、大小、数据块指针），不包含文件名；用 <code>ls -li</code> 查看。</li>
             <li><strong>硬链接 <code>ln 源文件 链接名</code></strong>：与源文件共享<strong>同一个 inode</strong>，链接计数 +1；不能跨文件系统，不能对目录建硬链接；删掉源文件后硬链接仍可读。</li>
@@ -189,7 +189,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     10: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>三组对象</strong>：<code>u</code> 所有者（user）、<code>g</code> 同组（group）、<code>o</code> 其他（others）、<code>a</code> 全部（all）。</li>
             <li><strong>数字法</strong>：<code>r=4, w=2, x=1</code>。如 <code>644</code> = <code>rw-r--r--</code>；<code>755</code> = <code>rwxr-xr-x</code>；<code>666</code> = <code>rw-rw-rw-</code>。</li>
@@ -210,7 +210,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     11: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><code>useradd -m 用户名</code> 创建用户及主目录（默认位于 <code>/home/用户名</code>）；<code>userdel -r 用户名</code> 删除用户并一并删除其 home 主目录。</li>
             <li><code>passwd 用户名</code> 设置或修改密码；<code>id</code> 查看当前用户的 UID、GID 与所属组。</li>
@@ -228,7 +228,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     12: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li>Linux 软件包主要分为两大类：<strong>源码包</strong>（需自行 <code>./configure &amp;&amp; make &amp;&amp; make install</code> 编译）和<strong>二进制包</strong>（如 Debian/Ubuntu 的 <code>.deb</code>，RedHat/CentOS 的 <code>.rpm</code>）。</li>
             <li>Debian/Ubuntu 系：<code>apt update</code>（更新索引）、<code>apt install 包名</code>、<code>apt remove 包名</code>；底层工具 <code>dpkg -i</code>。</li>
@@ -246,7 +246,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     13: {
       lessonAddon: `
         <div class="addon-box">
-          <h3>📖 站内完整讲义补充</h3>
+          <h3>站内完整讲义补充</h3>
           <ul>
             <li><strong>vi 三种模式</strong>：命令模式（默认，按 <code>Esc</code> 随时返回）、插入模式（按 <code>i / a / o</code> 进入）、末行模式（命令模式下按 <code>:</code> 进入）。</li>
             <li><strong>高频编辑快捷键（命令模式）</strong>：<code>dd</code> 删除当前整行；<code>yy</code> 复制当前行，<code>4yy</code> 复制 4 行（底行提示 <code>4 lines yanked</code>）；<code>p</code> 粘贴；<code>u</code> 撤销。</li>
@@ -328,7 +328,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     if (DAY_PACKS[dayNumber]) return DAY_PACKS[dayNumber];
     const group = WEEKLY_TOPICS.find(g => dayNumber >= g.range[0] && dayNumber <= g.range[1]) || WEEKLY_TOPICS[WEEKLY_TOPICS.length - 1];
     return {
-      lessonAddon: `<div class="addon-box"><h3>📖 站内精讲要点（Day ${String(dayNumber).padStart(2, "0")}）</h3><p>${group.lesson}</p></div>`,
+      lessonAddon: `<div class="addon-box"><h3>站内精讲要点（Day ${String(dayNumber).padStart(2, "0")}）</h3><p>${group.lesson}</p></div>`,
       cards: group.cards,
       extraQuiz: EXTRA_QUIZ_BY_TOPIC[dayNumber] || []
     };
@@ -440,7 +440,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
           if (orig) {
             const norm = normalizeOfficialQuestion(
               orig,
-              `🔁 历史错题滚动复习（Day ${String(orig.day).padStart(2, "0")} · 官方第 ${orig.number} 题）`,
+              `历史错题滚动复习（Day ${String(orig.day).padStart(2, "0")} · 官方第 ${orig.number} 题）`,
               { isRollingMistake: true, mistakeKey: entry.id }
             );
             if (norm && !seenIds.has(norm.id)) {
@@ -456,7 +456,7 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
               seenIds.add(ex.id);
               items.push({
                 ...ex,
-                tag: `🔁 历史错题滚动复习（Day ${String(ex.sourceDay).padStart(2, "0")}）`,
+                tag: `历史错题滚动复习（Day ${String(ex.sourceDay).padStart(2, "0")}）`,
                 isRollingMistake: true,
                 mistakeKey: entry.id
               });
@@ -493,16 +493,13 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
     return `
       <div class="card aside-cheat-card" style="margin-top:14px">
         <div class="section-title" style="margin-bottom:${cheatHidden ? "6px" : "10px"}">
-          <div>
-            <span class="eyebrow">本节核心命令速查</span>
-            <h3 style="margin:4px 0 0;font-size:15px">做题卡壳随时看</h3>
-          </div>
+          <h3 style="margin:0;font-size:14.5px">本节核心命令</h3>
           <button type="button" class="button button-outline button-small" data-toggle-cheat>
-            ${cheatHidden ? "👁️ 显示速查" : "🙈 隐去提示"}
+            ${cheatHidden ? `${window.Icons?.svg("eye", 13) || ""} 显示` : `${window.Icons?.svg("eyeOff", 13) || ""} 隐去`}
           </button>
         </div>
         ${cheatHidden ? `
-          <p class="small muted" style="margin:0">已开启闭卷模式，独立思考更有效；卡壳时点右上角「显示速查」随时查看。</p>
+          <p class="small muted" style="margin:0">已开启闭卷模式，独立思考更有效；卡壳时点击「显示」随时查看。</p>
         ` : `
           <div class="cheat-list">
             ${cards.map(c => `
@@ -510,8 +507,8 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
                 <code>${escapeHtml(c.cmd)}</code>
                 <p class="small muted" style="margin:4px 0 6px">${escapeHtml(c.desc)}</p>
                 <div class="cheat-actions">
-                  <button class="button button-outline button-small" data-copy-cheat="${escapeHtml(c.ex)}">复制示例</button>
-                  <button class="button button-secondary button-small" data-try-cheat="${escapeHtml(c.ex)}">⚡ 终端试跑</button>
+                  <button class="button button-outline button-small" data-copy-cheat="${escapeHtml(c.ex)}">${window.Icons?.svg("copy", 12) || ""} 复制</button>
+                  <button class="button button-secondary button-small" data-try-cheat="${escapeHtml(c.ex)}">${window.Icons?.svg("terminal", 12) || ""} 试跑</button>
                 </div>
               </div>
             `).join("")}
@@ -587,10 +584,10 @@ mv practice/backup/a.txt practice/backup/a-old.txt</code></pre>
             ${res ? `
               <div class="result-box ${res.ok ? "correct" : res.partial ? "partial" : "wrong"}" style="margin-top:12px">
                 <strong>${res.ok
-                  ? (q.isRollingMistake ? "✅ 历史错题已攻克（已自动从错题本移除）！" : "✅ 回答正确！")
+                  ? (q.isRollingMistake ? "历史错题已攻克（已自动从错题本移除）" : "回答正确")
                   : q.type === "blanks"
-                    ? `⚠️ 已答对 ${res.met}/${q.blanks.length} 空，请核对上方标红处的参考答案`
-                    : `❌ 回答有误（参考答案：${escapeHtml(q.type === "choice" ? q.answer : q.answers[0])}）`
+                    ? `已答对 ${res.met}/${q.blanks.length} 空，请核对上方标红处的参考答案`
+                    : `回答有误（参考答案：${escapeHtml(q.type === "choice" ? q.answer : q.answers[0])}）`
                 }</strong>
                 <p class="small" style="margin:4px 0 0">${escapeHtml(q.explanation)}</p>
               </div>

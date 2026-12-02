@@ -177,7 +177,7 @@
             <div class="fc-face fc-front">
               <div class="fc-meta">
                 <span class="eyebrow">${escapeHtml(card.cat)}</span>
-                <span class="small muted">${fcIndex + 1} / ${list.length} · ${mastery[card.id] === "known" ? "✅ 已掌握" : mastery[card.id] === "fuzzy" ? "🟡 模糊" : "⚪ 未标记"}</span>
+                <span class="small muted">${fcIndex + 1} / ${list.length} · ${mastery[card.id] === "known" ? "已掌握" : mastery[card.id] === "fuzzy" ? "模糊" : "未标记"}</span>
               </div>
               <div class="fc-question">${escapeHtml(card.q)}</div>
               <div class="fc-tip">点击卡片或按空格键查看答案</div>

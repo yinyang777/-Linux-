@@ -29,6 +29,7 @@ def build() -> None:
 
     for asset in (
         "styles.css",
+        "icons.js",
         "daily-rules.js",
         "daily-companion.js",
         "growth.js",

@@ -145,9 +145,9 @@ WantedBy=multi-user.target`;
       </div>
 
       <div class="tab-list" style="margin-bottom:18px">
-        <button class="tab-button ${activeTool === "crontab" ? "active" : ""}" data-tb-tab="crontab">⏰ Crontab 生成器</button>
-        <button class="tab-button ${activeTool === "systemd" ? "active" : ""}" data-tb-tab="systemd">⚙️ Systemd 配置生成</button>
-        <button class="tab-button ${activeTool === "regex" ? "active" : ""}" data-tb-tab="regex">🔍 grep 正则测试</button>
+        <button class="tab-button ${activeTool === "crontab" ? "active" : ""}" data-tb-tab="crontab">Crontab 定时任务</button>
+        <button class="tab-button ${activeTool === "systemd" ? "active" : ""}" data-tb-tab="systemd">Systemd 服务配置</button>
+        <button class="tab-button ${activeTool === "regex" ? "active" : ""}" data-tb-tab="regex">grep 正则测试</button>
       </div>
 
       <section class="card">

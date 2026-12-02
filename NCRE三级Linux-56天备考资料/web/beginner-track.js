@@ -296,7 +296,7 @@ fi</code></pre>
                 <h2 style="margin:4px 0 0">${escapeHtml(unit.title)}</h2>
                 <p class="small muted" style="margin:4px 0 0">${escapeHtml(unit.summary)}</p>
               </div>
-              ${isUnitDone ? '<span class="status-pill done">✅ 本关已通关</span>' : ""}
+              ${isUnitDone ? '<span class="status-pill done">本关已通关</span>' : ""}
             </div>
 
             <div class="loop-stepper">
@@ -308,7 +308,7 @@ fi</code></pre>
             ${stepIndex === 0 ? `
               <div class="markdown unit-lesson">${unit.lessonHtml}</div>
               <div class="ext-resources">
-                <strong>📚 本关配套延伸免费资料</strong>
+                <strong>本关配套延伸免费资料</strong>
                 <div class="ext-res-links">
                   ${unit.resources.map(r => r.url.startsWith("#")
                     ? `<a class="chip-link" href="${r.url}">${escapeHtml(r.name)}</a>`
@@ -348,10 +348,10 @@ fi</code></pre>
                 <span class="eyebrow">HANDS-ON VERIFICATION</span>
                 <h3 style="margin:6px 0">终端实战任务</h3>
                 <p>${escapeHtml(unit.terminalTask.desc)}</p>
-                <p class="small muted">💡 提示：${escapeHtml(unit.terminalTask.hint)}</p>
+                <p class="small muted">提示：${escapeHtml(unit.terminalTask.hint)}</p>
                 <div class="button-row" style="margin-top:12px">
-                  <button class="button" id="open-unit-term">⚡ 打开快捷终端动手敲命令</button>
-                  <button class="button button-outline" id="copy-unit-cmd">复制参考命令</button>
+                  <button class="button" id="open-unit-term">${window.Icons?.svg("terminal", 14) || ""} 打开快捷终端动手敲命令</button>
+                  <button class="button button-outline" id="copy-unit-cmd">${window.Icons?.svg("copy", 13) || ""} 复制参考命令</button>
                 </div>
               </div>
               <div class="complete-unit-bar">
@@ -359,7 +359,7 @@ fi</code></pre>
                   <input type="checkbox" id="unit-term-confirm" ${terminalDoneMap[unit.id] || isUnitDone ? "checked" : ""}>
                   我已在终端中亲自运行并观察了输出结果
                 </label>
-                <button class="button" id="finish-unit-btn" ${terminalDoneMap[unit.id] || isUnitDone ? "" : "disabled"}>🎉 完成本关并领取 +45 XP</button>
+                <button class="button" id="finish-unit-btn" ${terminalDoneMap[unit.id] || isUnitDone ? "" : "disabled"}>完成本关并领取 +45 XP</button>
               </div>
             `}
           </div>

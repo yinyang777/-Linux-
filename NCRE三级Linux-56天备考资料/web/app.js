@@ -321,13 +321,13 @@ function renderDay() {
     <div class="page-heading"><div><span class="eyebrow">DAY ${String(day.number).padStart(2, "0")} / 56</span><h1>${escapeHtml(day.title)}</h1><p>${completed ? "本日已标记完成，仍可随时重做。" : "推荐流程：先读完整讲义 → 做配套题库 → 实操作答 → 核对参考答案。"}</p></div><div class="heading-actions"><button class="button button-outline" data-open-day="${previous}" ${day.number === 1 ? "disabled" : ""}>上一天</button><button class="button button-outline" data-open-day="${next}" ${day.number === 56 ? "disabled" : ""}>下一天</button></div></div>
     <div class="day-layout"><div class="day-content">
       <div class="tab-list" role="tablist">
-        <button class="tab-button ${day.tab === "lesson" ? "active" : ""}" data-day-tab="lesson">① 今日完整讲义</button>
-        <button class="tab-button ${day.tab === "quiz" ? "active" : ""}" data-day-tab="quiz">② 本日配套题库</button>
-        <button class="tab-button ${day.tab === "practice" ? "active" : ""}" data-day-tab="practice">③ 实操作答</button>
-        <button class="tab-button ${day.tab === "answers" ? "active" : ""}" data-day-tab="answers">④ 参考答案</button>
+        <button class="tab-button ${day.tab === "lesson" ? "active" : ""}" data-day-tab="lesson">今日完整讲义</button>
+        <button class="tab-button ${day.tab === "quiz" ? "active" : ""}" data-day-tab="quiz">本日配套题库</button>
+        <button class="tab-button ${day.tab === "practice" ? "active" : ""}" data-day-tab="practice">实操作答</button>
+        <button class="tab-button ${day.tab === "answers" ? "active" : ""}" data-day-tab="answers">参考答案</button>
       </div>
       <div id="day-tab-content">${tabBody}</div>
-    </div><aside class="day-aside"><div class="card"><span class="eyebrow">本日工具</span><h3>边学边动手实操</h3><p class="small muted">可以直接打开内置 Linux 终端执行本日命令，无需离开当前页面。</p><button class="button" onclick="window.LinuxLab?.openDrawer()" style="width:100%;margin-bottom:8px">⚡ 打开快捷 Linux 终端</button><button class="button button-secondary" data-guide style="width:100%">查看操作指南</button><hr><p class="small"><strong>完成状态</strong><br>${completed ? "已完成" : "未完成"}</p><button class="button ${completed ? "button-outline" : ""}" data-complete-day="${day.number}" style="width:100%">${completed ? "取消完成标记" : "标记本日完成"}</button></div>${asideCards}</aside></div>`;
+    </div><aside class="day-aside"><div class="card"><h3>本日工具</h3><p class="small muted">打开内置终端随时验证本日命令，无需离开当前页面。</p><button class="button" onclick="window.LinuxLab?.openDrawer()" style="width:100%;margin-bottom:8px">${window.Icons?.svg("terminal", 14) || ""} 打开快捷终端</button><button class="button button-secondary" data-guide style="width:100%">使用说明</button><hr><p class="small"><strong>完成状态</strong><br>${completed ? "已完成" : "未完成"}</p><button class="button ${completed ? "button-outline" : ""}" data-complete-day="${day.number}" style="width:100%">${completed ? "取消完成标记" : "标记本日完成"}</button></div>${asideCards}</aside></div>`;
 
   window.DailyCompanion?.bindEvents?.(main, day.number, questions, renderDay);
 }
@@ -784,12 +784,31 @@ document.addEventListener("keydown", e => {
 const themeToggleBtn = document.querySelector("#theme-toggle-btn");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  if (themeToggleBtn) themeToggleBtn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+  if (themeToggleBtn) {
+    themeToggleBtn.innerHTML = theme === "dark"
+      ? (window.Icons?.svg("sun", 16) || "浅色")
+      : (window.Icons?.svg("moon", 16) || "深色");
+    themeToggleBtn.title = theme === "dark" ? "切换为浅色主题" : "切换为深色主题";
+  }
   try { localStorage.setItem("ncre-theme", theme); } catch {}
 }
 applyTheme(localStorage.getItem("ncre-theme") || "light");
 themeToggleBtn?.addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+const mobileMenuBtn = document.querySelector("#mobile-menu-btn");
+const sidebarEl = document.querySelector("#main-sidebar");
+const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
+function setMobileMenu(open) {
+  sidebarEl?.classList.toggle("open", open);
+  sidebarBackdrop?.classList.toggle("open", open);
+  mobileMenuBtn?.setAttribute("aria-expanded", String(open));
+}
+mobileMenuBtn?.addEventListener("click", () => setMobileMenu(!sidebarEl?.classList.contains("open")));
+sidebarBackdrop?.addEventListener("click", () => setMobileMenu(false));
+sidebarEl?.addEventListener("click", e => {
+  if (e.target.closest(".nav-item")) setMobileMenu(false);
 });
 document.querySelector("#dialog-close").addEventListener("click", closeDialog);
 dialog.addEventListener("click", event => {

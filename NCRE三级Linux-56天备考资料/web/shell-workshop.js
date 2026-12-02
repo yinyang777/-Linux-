@@ -161,18 +161,18 @@ check_service "sshd"`
             <h3 style="margin:6px 0">${escapeHtml(TEMPLATES.find(t => t.id === activeId)?.name || "")}</h3>
             <p class="small muted">${escapeHtml(TEMPLATES.find(t => t.id === activeId)?.desc || "")}</p>
             <div class="button-row" style="margin-top:12px">
-              <button class="button" id="sh-run-btn">▶ 语法检查 & 模拟运行</button>
+              <button class="button" id="sh-run-btn">${window.Icons?.svg("play", 13) || ""} 语法检查 & 模拟运行</button>
               <button class="button button-outline" id="sh-reset-btn">恢复模板</button>
             </div>
             <hr>
-            <p class="small muted mb-0">📚 推荐延伸阅读：<a href="https://wangdoc.com/bash/" target="_blank" rel="noreferrer">阮一峰《Bash 脚本教程》↗</a></p>
+            <p class="small muted mb-0">延伸阅读：<a href="https://wangdoc.com/bash/" target="_blank" rel="noreferrer">阮一峰《Bash 脚本教程》</a></p>
           </section>
 
           ${lastReport ? `
             <section class="card">
               <div class="section-title">
-                <strong style="font-size:15px">检查与运行结果</strong>
-                <span class="status-pill ${lastReport.ok ? "done" : ""}">${lastReport.ok ? "✅ 语法通过" : "❌ 发现错误"}</span>
+                <strong style="font-size:14.5px">检查与运行结果</strong>
+                <span class="status-pill ${lastReport.ok ? "done" : ""}">${lastReport.ok ? "语法通过" : "发现错误"}</span>
               </div>
               ${lastReport.errors.length ? `<div class="result-box wrong">${lastReport.errors.map(e => `<div>${escapeHtml(e)}</div>`).join("")}</div>` : ""}
               ${lastReport.warnings.length ? `<div class="result-box partial" style="margin-top:8px">${lastReport.warnings.map(w => `<div>⚠ ${escapeHtml(w)}</div>`).join("")}</div>` : ""}
